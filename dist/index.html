@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANAD at Liwa | Wheelchair borrowing demo</title>
+<meta name="description" content="Try a short-term wheelchair borrowing prototype for Liwa Festival, built for Tatweer Hackathon's Community track.">
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav"><a class="brand" href="#main"><span class="symbol" lang="ar">سند</span><span>SANAD <small>AT LIWA</small></span></a><nav aria-label="Main navigation"><a href="#guide">How it works</a><a href="#pickup">Pickup &amp; return</a><a href="#staff">Staff demo</a></nav></header>
+<main id="main">
+<section class="hero wrap">
+<div class="intro"><p class="eyebrow">LIWA FESTIVAL / AL DHAFRA</p><h1>Borrow a wheelchair<br>for your visit.</h1><p class="lead">Check availability before you arrive, pick up at the help desk, and return it when you’re done exploring.</p><a class="button" href="#borrow">Check availability <span aria-hidden="true">↗</span></a><p class="notice">Hackathon prototype · Sample availability and pickup details</p></div>
+<figure class="visual"><img src="wheelchair.jpg" alt="Example of a manual wheelchair"><figcaption>Example wheelchair</figcaption></figure>
+</section>
+<section class="wrap booking" id="borrow" aria-labelledby="borrow-title">
+<div><p class="eyebrow">VISITOR DEMO</p><h2 id="borrow-title">Check wheelchair availability</h2><p>Choose a sample visit window to see what’s available and try reserving a chair.</p><form id="booking"><label for="slot">Sample visit window</label><div class="form-line"><select id="slot" name="slot"><option value="early">2:00–4:00 pm</option><option value="mid">4:00–6:00 pm</option><option value="late">6:00–8:00 pm</option></select><button type="submit" id="reserve">Reserve a demo chair</button></div></form></div>
+<div class="availability"><div id="stock" aria-live="polite"></div><div id="ticket" aria-live="polite"></div></div>
+</section>
+<section class="wrap section" id="guide"><h2>How it works</h2><ol class="steps"><li><span>1</span><h3>Check</h3><p>Choose a visit window. Save the reference if you reserve a wheelchair.</p></li><li><span>2</span><h3>Collect</h3><p>Show your reference at the help desk. Visiting without a booking? Ask about walk-up availability.</p></li><li><span>3</span><h3>Return</h3><p>Bring the wheelchair back to the same desk by the end of your visit window.</p></li></ol></section>
+<section class="wrap desk" id="pickup"><div><p class="eyebrow">PICKUP &amp; RETURN</p><h2>One desk for both</h2><p>In this demo, the SANAD Mobility Desk is beside the main entrance, next to Visitor Information.</p></div><div class="desk-detail"><strong>Illustrative location</strong><p>The festival organizer would confirm the desk, opening hours, and accessible route before a pilot.</p></div></section>
+<section class="wrap section" id="staff"><p class="eyebrow">OPERATOR DEMO</p><h2>Staff dashboard</h2><p>Use the visitor’s reference to record collection, return, and inspection. Availability updates in this browser.</p><div class="staff-panel"><label for="staff-slot">Visit window</label><select id="staff-slot"><option value="early">2:00–4:00 pm</option><option value="mid">4:00–6:00 pm</option><option value="late">6:00–8:00 pm</option></select><p id="staff-summary" aria-live="polite"></p><ul id="loans"></ul></div></section>
+</main>
+<footer class="wrap">SANAD at Liwa · Independent prototype. Demo activity stays in this browser.</footer>
+</body></html>
