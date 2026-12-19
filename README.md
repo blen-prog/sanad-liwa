@@ -1,15 +1,44 @@
 # SANAD at Liwa
 
-A wheelchair borrowing prototype for Liwa Festival in Al Dhafra. Visitors can check sample availability and reserve a chair. The staff dashboard demonstrates collection, return, and inspection.
+A wheelchair-sharing prototype for the Tatweer Hackathon 2026, Community Track, Al Dhafra. Visitors can reserve a chair without registering. Staff manage handovers, inspection, sanitization, donations and proposed post-festival allocations.
 
-[Try the live demo](https://sanad-liwa.blitheriver256.chatgpt.site/)
+## Run
 
-- **Donors** can submit a wheelchair description, condition, and optional photo. After submitting, they can print a certificate and see a sample voucher.
-- **Receivers** can choose preset or custom pickup and return times, find their bookings, and view collection and return instructions.
-- **Staff** can review donation offers in the first tab and manage loan collection, return, and inspection in the dashboard tab.
+Serve the contents of `dist/` over HTTP locally or HTTPS on a static host. No build step is needed.
 
-## Run locally
+```sh
+python -m http.server 8000 --directory dist --bind 127.0.0.1
+```
 
-Open `dist/index.html` in a browser, or run `python -m http.server 8000 --directory dist` from the repository root and visit http://localhost:8000.
+Open http://127.0.0.1:8000/ . The included configuration connects to the SANAD Supabase project. The website needs an internet connection. The Supabase browser client and QR encoder are bundled locally. Use separate browser profiles for visitor and staff sessions.
 
-Availability, pickup details, and reservations are for demonstration. Reservations, donation offers, photos, and review decisions are stored in the current browser. Sample vouchers cannot be redeemed.
+## Staff activation
+
+Open Staff and sign in with an existing verified staff account. For first activation, enter the reserved email and a new password of at least eight characters, then select **Activate reserved account**. Supabase sends a verification link when the user initiates registration. Verify the email and return to Staff to sign in. The server claims the pending reservation only for a verified, non-anonymous account with the matching email. Unreserved accounts receive no staff access.
+
+The reserved address has not been activated by this work. No invitation or verification email was sent. The website owner must configure the actual site URL and allowed redirect URLs in Supabase Auth before using email links on a hosted site. The staff session stays in memory and ends on reload.
+
+## Shared operation
+
+The visitor session is anonymous and stored in the browser. Clearing site data removes access to that visitor's private bookings. Staff authorization and state transitions are enforced by database functions. The interface refreshes shared data every ten seconds while visible and on focus. QR codes open the chair's passport on the current site. Phone scans require a reachable HTTPS deployment. No public deployment is included.
+
+The demonstration uses one illustrative day, 09:00–21:00 UAE time, with 15-minute increments. Returned chairs remain unavailable until inspection and sanitization are recorded. Hospital transfers are simulations. All dashboard figures reflect database activity in this prototype, including test activity. No field outcomes or unique visitors are measured.
+
+## Evidence and proposal
+
+SANAD began with four HCT Sharjah students and placed second at the 2026 HCT NEA Pitch Competition. [Khaleej Times](https://www.khaleejtimes.com/ramadan/uae-ramadan-women-charity) reported about 75 chairs in an independent UAE initiative. That fleet does not belong to SANAD.
+
+[Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/hamdan-bin-zayed-attends-opening-of-liwa-international-festival-2027-liwa-2027/) lists Al Dhafra Hospitals – SEHA among Liwa festival collaborators. SANAD proposes exploring post-festival redistribution with SEHA. No partnership, endorsement, physical pilot, sponsorship or subscription has been confirmed.
+
+## Files and verification
+
+- `dist/` contains the existing interface, shared synchronization, QR encoders and public project configuration.
+- `supabase/migrations/` contains the base schema and staff activation migration for a fresh project. Read SUPABASE.md before using them.
+- `tests/live-api.mjs` is an opt-in live API test. It creates anonymous users and a cancelled test booking that remain in the project.
+- `tests/rollback-simulated-staff.sql` tests the lifecycle using simulated JWT claims inside a rolled-back transaction.
+- `tests/rollback.sql` requires an activated staff account and rolls back test data.
+- `tests/connect.test.mjs` tests the connection preflight with synthetic responses.
+
+Live checks passed for public RPC access, two anonymous sessions, concurrent booking conflicts, privacy, cancellation and staff denial. The rollback test passed for staff review, checkout, return, repair, inspection, sanitization and transfer. Actual verified staff sign-in and email activation remain untested until the reserved user activates their account.
+
+The earlier interface walkthrough involved an event volunteer and a potential donor. Further field testing is needed for the current workflows. Before a physical pilot, validate safety and hygiene procedures, privacy and retention, anti-abuse controls and accessibility with qualified partners.

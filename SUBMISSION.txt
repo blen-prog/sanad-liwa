@@ -1,0 +1,13 @@
+At Liwa Festival, visitors recovering from injuries, elderly individuals and people with temporary mobility difficulties may struggle to access wheelchairs. Meanwhile, many usable wheelchairs remain unused after recovery.
+
+SANAD addresses this challenge through a circular wheelchair-sharing platform that enables visitors to borrow wheelchairs free of charge while creating lasting value for Al Dhafra.
+
+Our inspiration came from an independent UAE initiative featured in Khaleej Times, where approximately 75 wheelchairs were circulating through a free, returnable lending system. Building on this existing model, we developed a digital proof of concept for Liwa Festival.
+
+Donors can submit wheelchair offers with their condition and photos. Visitors can check availability, reserve wheelchairs and receive booking references. Staff can manage inventory, collection, returns and maintenance, with returned wheelchairs remaining unavailable until both inspection and sanitization are completed.
+
+Two individuals tested our earlier prototype. An event volunteer completed the booking process and recommended clearer pickup and return instructions. A potential donor submitted a wheelchair offer and requested clearer guidance on what happens after submission. We incorporated both recommendations into the updated website.
+
+When the festival ends, the wheelchairs would stay in use across Al Dhafra. Through a proposed partnership with Al Dhafra Hospitals – SEHA, residents recovering from surgery or injury could borrow them free of charge between festivals. After each return, SANAD would inspect and sanitize the chair for the next borrower. This way, a wheelchair donated for a single festival could support several local families throughout the year.
+
+SANAD remains a digital proof of concept. The proposed partnership and physical implementation are yet to be validated.
