@@ -1,5 +1,16 @@
 # SANAD at Liwa
 
+## Changes made in the Supabase integration
+
+- Connected the existing green and cream interface to the live Supabase project through `dist/config.js` and `dist/sync.js`.
+- Added anonymous visitor sessions, shared reservations and cancellations, and synchronized inventory and donation offers.
+- Added staff sign-in and verified-email activation using `sanad_claim_staff`. The reserved account still needs to be activated.
+- Connected staff handovers, returns, repairs, inspection and sanitization to database-enforced state transitions.
+- Updated QR passports to open the corresponding database record and the impact dashboard to use prototype activity metrics.
+- Added SQL migrations for the schema and staff activation, connection checks, and test scripts.
+
+Live API tests passed for visitor isolation, booking conflicts, cancellation and staff denial. The staff lifecycle passed with simulated identities in a rolled-back SQL test. Real verified staff sign-in remains untested. Live visitor tests left two anonymous test accounts and one cancelled booking.
+
 A wheelchair-sharing prototype for the Tatweer Hackathon 2026, Community Track, Al Dhafra. Visitors can reserve a chair without registering. Staff manage handovers, inspection, sanitization, donations and proposed post-festival allocations.
 
 ## Run
